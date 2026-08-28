@@ -1,0 +1,17 @@
+# build artifacts
+/build/
+/apktool_out/build/
+/apktool_out/dist/
+/inputlogger/build/
+*-aligned.apk
+*-unsigned.apk
+*.idsig
+
+# local logs / scratch
+/inputlogger/keylog*.txt
+*.png
+scratchpad/
+
+# bulky derived data (kept local only)
+/jadx_out/
+/rom_athena/
