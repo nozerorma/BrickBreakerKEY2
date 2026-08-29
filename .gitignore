@@ -7,10 +7,10 @@
 *-unsigned.apk
 *.idsig
 
-# local logs / scratch
+# local scratch / screenshots (repo root only, keep apktool_out assets)
+/*.png
+/scratchpad/
 /inputlogger/keylog*.txt
-*.png
-scratchpad/
 
 # bulky derived data (kept local only)
 /jadx_out/

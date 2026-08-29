@@ -2137,6 +2137,66 @@
     return-void
 .end method
 
+.method public final q0(Landroid/graphics/Canvas;Li/e;)V
+    .locals 8
+
+    # KEY2: on menu screens, enlarge + vertically re-centre the whole draw so the
+    # home screen fills the tall display instead of hugging the top. Paired with a
+    # canvas.restore() right after n/a.e(). GAME(6)/PAUSE(5) get a bare save().
+    iget-object v0, p2, Li/e;->a:Li/f;
+
+    invoke-virtual {v0}, Ljava/lang/Enum;->ordinal()I
+
+    move-result v0
+
+    invoke-virtual {p1}, Landroid/graphics/Canvas;->save()I
+
+    const/4 v1, 0x5
+
+    if-ge v0, v1, :cond_0
+
+    const v1, -0xf4f4f3    # 0xff0b0b0d dark fill behind the enlarged menu
+
+    invoke-virtual {p1, v1}, Landroid/graphics/Canvas;->drawColor(I)V
+
+    iget-object v1, p0, Li/d;->l:Ln/a;
+
+    iget v2, v1, Ln/a;->a:I
+
+    int-to-float v2, v2
+
+    const/high16 v3, 0x40000000    # 2.0f
+
+    div-float/2addr v2, v3          # v2 = cx = width/2
+
+    iget v4, v1, Ln/a;->b:I
+
+    int-to-float v4, v4
+
+    div-float/2addr v4, v3          # v4 = cy = height/2
+
+    const v5, 0x3f91eb85           # s = 1.14f   menu zoom (tune)
+
+    const v6, 0x42e60000           # shift = 115.0f  menu vertical re-centre (tune)
+
+    mul-float v7, v2, v5
+
+    sub-float v7, v2, v7           # tx = cx - s*cx
+
+    mul-float v0, v4, v5
+
+    sub-float v0, v4, v0
+
+    add-float/2addr v0, v6         # ty = cy - s*cy + shift
+
+    invoke-virtual {p1, v7, v0}, Landroid/graphics/Canvas;->translate(FF)V
+
+    invoke-virtual {p1, v5, v5}, Landroid/graphics/Canvas;->scale(FF)V
+
+    :cond_0
+    return-void
+.end method
+
 .method public onWindowFocusChanged(Z)V
     .locals 0
 
@@ -4781,7 +4841,11 @@
 
     move/from16 v23, v8
 
+    invoke-virtual {v1, v2, v15}, Li/d;->q0(Landroid/graphics/Canvas;Li/e;)V
+
     invoke-virtual/range {v12 .. v25}, Ln/a;->e(Landroid/graphics/Canvas;Ll/g;Li/e;ZFILjava/lang/String;ILjava/util/List;Ljava/lang/String;FLjava/lang/String;I)V
+
+    invoke-virtual {v2}, Landroid/graphics/Canvas;->restore()V
     :try_end_3
     .catchall {:try_start_3 .. :try_end_3} :catchall_2
 

@@ -47,8 +47,24 @@ gesture nav bar.
 `invoke o()` call in `onCreate`, the `o()` method, and the `onWindowFocusChanged`
 override in MainActivity, then rebuild.
 
-## Not done yet
-- Double-tap-to-launch on the keyboard pad (optional; `k()` from a debounced
-  double ACTION_DOWN in `onCapturedPointerEvent` when ball phase == SERVE).
-- Menu dead-space at top on the 3:2 screen (cosmetic; layout constants in `n/a`).
-- On-device gain tuning (Phase D) — expect to adjust the `-2.5f` in change #2.
+### 6. Home / menu screens enlarged + re-centred
+`i/d`: new `q0(Canvas, i/e)` is called right before `n/a.e(...)` in the game loop,
+with a matching `canvas.restore()` right after. On menu screens (screen ordinal
+< 5, i.e. MENU/OPTIONS/LEVELS/CUSTOMIZE/LEADERBOARD) it fills with a dark colour
+then applies `translate` + `scale(1.14)` about the screen centre with a `115px`
+downward shift, so the layout (which the original anchors to a 720x720 box at the
+top) is bigger and roughly centred on the KEY2's tall display. GAME/PAUSE get a
+bare `save()` so the `restore()` stays balanced — no visual change there.
+Two tune knobs, commented in `q0`: **zoom** `1.14f` and **shift** `115.0f`.
+Higher zoom clips the corner icons (skull / OPTIONS gear) at the screen edges.
+
+### 7. Title art: "Q25" -> "KEY2"
+`assets/sprites/title.png` — the yellow "Q25" badge is masked out and "KEY2" drawn
+in its place using the bundled `RETROTECH.ttf`, same yellow + black outline.
+Leaderboards are untouched (same package, same upload path, same device id).
+
+## Not done yet / possible follow-ups
+- Menu still sits slightly above centre (pushing it lower reintroduces a letterbox
+  strip above the grid background). Tune `q0`'s shift, or enlarge the menu bg
+  bitmap in `surfaceChanged`.
+- On-device fine-tuning of the paddle gains and the menu zoom/shift.
