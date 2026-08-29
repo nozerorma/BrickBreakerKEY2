@@ -417,7 +417,7 @@
 
     iget-object v0, p0, Ln/a;->I:Landroid/graphics/Paint;
 
-    const/high16 v1, 0x41b00000    # 22.0f  (KEY2: HUD labels fit the narrow side panel)
+    const/high16 v1, 0x41d00000    # 26.0f  (KEY2: HUD labels fit the narrow side panel)
 
     mul-float/2addr v1, p1
 

@@ -72,8 +72,12 @@ Leaderboards are untouched (same package, same upload path, same device id).
   (shared register `v27`), shifting the pause menu down out of alignment with its
   touch zones and over the help legend. Fixed: `v27` stays `330`, the `450`
   override is now applied only on the MENU branch (after the `if-ne v12, v4`).
-- HUD side-panel labels (SCORE / AMMO / LIVES / HISCORE) overflowed their boxes
-  on the KEY2's narrow panel — `h()` label text size `32f` -> `22f`.
+- HUD side panel: `background_hud.png` bakes its 4 boxes at fixed 720-tall
+  positions and `surfaceChanged` stretched it to the KEY2's full height, so the
+  boxes drifted off the SCORE/AMMO/LIVES/HISCORE text. Forced the **procedural**
+  panel path (`i/d.surfaceChanged`, `goto :cond_2` past the bitmap branch) — it
+  draws the 4 boxes scaled by `f303c`, matching the text, so each box wraps one
+  item. Label font `32f` -> `26f` to fit the narrower boxes.
 
 ## Known rough edges
 - MENU touch: the LEADERBOARDS row has a small active band near its top rather

@@ -5024,7 +5024,11 @@
     :cond_1
     iget-object v6, v1, Ln/a;->n:Landroid/graphics/Bitmap;
 
-    if-eqz v6, :cond_2
+    # KEY2: always build the HUD side panel procedurally. The bundled
+    # background_hud.png bakes its 4 boxes at 720-tall positions and gets stretched
+    # to the KEY2's full height, drifting off the SCORE/AMMO/LIVES/HISCORE text.
+    # The procedural panel scales its boxes by f303c, matching the text.
+    goto :cond_2
 
     iget v2, v1, Ln/a;->b:I
 
