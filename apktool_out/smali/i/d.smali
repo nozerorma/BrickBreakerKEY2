@@ -2137,66 +2137,6 @@
     return-void
 .end method
 
-.method public final q0(Landroid/graphics/Canvas;Li/e;)V
-    .locals 8
-
-    # KEY2: on menu screens, enlarge + vertically re-centre the whole draw so the
-    # home screen fills the tall display instead of hugging the top. Paired with a
-    # canvas.restore() right after n/a.e(). GAME(6)/PAUSE(5) get a bare save().
-    iget-object v0, p2, Li/e;->a:Li/f;
-
-    invoke-virtual {v0}, Ljava/lang/Enum;->ordinal()I
-
-    move-result v0
-
-    invoke-virtual {p1}, Landroid/graphics/Canvas;->save()I
-
-    const/4 v1, 0x5
-
-    if-ge v0, v1, :cond_0
-
-    const v1, -0xf4f4f3    # 0xff0b0b0d dark fill behind the enlarged menu
-
-    invoke-virtual {p1, v1}, Landroid/graphics/Canvas;->drawColor(I)V
-
-    iget-object v1, p0, Li/d;->l:Ln/a;
-
-    iget v2, v1, Ln/a;->a:I
-
-    int-to-float v2, v2
-
-    const/high16 v3, 0x40000000    # 2.0f
-
-    div-float/2addr v2, v3          # v2 = cx = width/2
-
-    iget v4, v1, Ln/a;->b:I
-
-    int-to-float v4, v4
-
-    div-float/2addr v4, v3          # v4 = cy = height/2
-
-    const v5, 0x3f91eb85           # s = 1.14f   menu zoom (tune)
-
-    const v6, 0x42e60000           # shift = 115.0f  menu vertical re-centre (tune)
-
-    mul-float v7, v2, v5
-
-    sub-float v7, v2, v7           # tx = cx - s*cx
-
-    mul-float v0, v4, v5
-
-    sub-float v0, v4, v0
-
-    add-float/2addr v0, v6         # ty = cy - s*cy + shift
-
-    invoke-virtual {p1, v7, v0}, Landroid/graphics/Canvas;->translate(FF)V
-
-    invoke-virtual {p1, v5, v5}, Landroid/graphics/Canvas;->scale(FF)V
-
-    :cond_0
-    return-void
-.end method
-
 .method public onWindowFocusChanged(Z)V
     .locals 0
 
@@ -4129,23 +4069,46 @@
     goto/16 :goto_b
 
     :cond_1c
-    iget-object v1, p0, Li/d;->m:Li/e;
+    # KEY2: menu button block centred -> base 330 -> 450
+    const/high16 v5, 0x43e10000    # 450.0f
 
-    invoke-virtual {v1}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
+    # KEY2: corner icons. cy_virtual = 720*getHeight()/getWidth() - 60
+    invoke-virtual {p0}, Landroid/view/View;->getHeight()I
 
-    const/high16 v1, 0x44260000    # 664.0f
+    move-result v1
 
-    sub-float v2, v3, v1
+    int-to-float v1, v1
 
-    sub-float v1, p1, v1
+    invoke-virtual {p0}, Landroid/view/View;->getWidth()I
+
+    move-result v2
+
+    int-to-float v2, v2
+
+    div-float/2addr v1, v2
+
+    const/high16 v2, 0x44340000    # 720.0f
+
+    mul-float/2addr v1, v2
+
+    const/high16 v2, 0x42700000    # 60.0f
+
+    sub-float v1, v1, v2           # v1 = cy_virtual
+
+    const/high16 v6, 0x45960000    # 4800.0f  hit radius^2
+
+    # OPTIONS gear (bottom-right): cx_virtual = 660
+    const/high16 v2, 0x44250000    # 660.0f
+
+    sub-float v2, v3, v2
+
+    sub-float v10, p1, v1
 
     mul-float/2addr v2, v2
 
-    mul-float/2addr v1, v1
+    mul-float/2addr v10, v10
 
-    add-float/2addr v2, v1
-
-    const/high16 v6, 0x44f20000    # 1936.0f
+    add-float/2addr v2, v10
 
     cmpg-float v2, v2, v6
 
@@ -4160,25 +4123,24 @@
     goto :goto_b
 
     :cond_1d
-    iget-object v2, p0, Li/d;->m:Li/e;
-
-    invoke-virtual {v2}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
-
-    const/high16 v2, 0x42600000    # 56.0f
+    # skull (bottom-left): cx_virtual = 60
+    const/high16 v2, 0x42700000    # 60.0f
 
     sub-float v2, v3, v2
 
+    sub-float v10, p1, v1
+
     mul-float/2addr v2, v2
 
-    add-float/2addr v2, v1
+    mul-float/2addr v10, v10
 
-    cmpg-float v1, v2, v6
+    add-float/2addr v2, v10
 
-    if-gtz v1, :cond_1e
+    cmpg-float v2, v2, v6
+
+    if-gtz v2, :cond_1e
 
     iget-object p1, p0, Li/d;->l:Ln/a;
-
-    invoke-virtual {p1}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
 
     invoke-static {}, Ljava/lang/System;->currentTimeMillis()J
 
@@ -4841,11 +4803,7 @@
 
     move/from16 v23, v8
 
-    invoke-virtual {v1, v2, v15}, Li/d;->q0(Landroid/graphics/Canvas;Li/e;)V
-
     invoke-virtual/range {v12 .. v25}, Ln/a;->e(Landroid/graphics/Canvas;Ll/g;Li/e;ZFILjava/lang/String;ILjava/util/List;Ljava/lang/String;FLjava/lang/String;I)V
-
-    invoke-virtual {v2}, Landroid/graphics/Canvas;->restore()V
     :try_end_3
     .catchall {:try_start_3 .. :try_end_3} :catchall_2
 

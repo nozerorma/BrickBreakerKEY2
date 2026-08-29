@@ -4919,7 +4919,7 @@
 
     mul-float/2addr v3, v1
 
-    const/high16 v16, 0x42840000    # 66.0f
+    const v16, 0x43110000    # 145.0f  (KEY2: title lower, 2x gap above centred menu)
 
     mul-float v12, v1, v16
 
@@ -5615,7 +5615,7 @@
 
     const/high16 v26, 0x42200000    # 40.0f
 
-    const/high16 v27, 0x43a50000    # 330.0f
+    const/high16 v27, 0x43e10000    # 450.0f  (KEY2: centre the 5-button block)
 
     const/high16 v28, 0x42900000    # 72.0f
 
@@ -5902,9 +5902,20 @@
     :goto_12
     iget v3, v2, Ln/a;->c:F
 
-    const/high16 v4, 0x44260000    # 664.0f
+    # KEY2: OPTIONS gear -> bottom-right corner (screen px, not virtual)
+    const/high16 v9, 0x42b40000    # 90.0f  corner margin
 
-    mul-float v5, v3, v4
+    iget v4, v2, Ln/a;->a:I
+
+    int-to-float v4, v4
+
+    sub-float v5, v4, v9           # v5 = gear cx = width - 90
+
+    iget v4, v2, Ln/a;->b:I
+
+    int-to-float v4, v4
+
+    sub-float v14, v4, v9          # v14 = gear cy = height - 90
 
     const/high16 v6, 0x41f00000    # 30.0f
 
@@ -5940,14 +5951,18 @@
 
     mul-float/2addr v9, v7
 
-    invoke-virtual {v10, v5, v5, v9, v3}, Landroid/graphics/Canvas;->drawCircle(FFFLandroid/graphics/Paint;)V
+    invoke-virtual {v10, v5, v14, v9, v3}, Landroid/graphics/Canvas;->drawCircle(FFFLandroid/graphics/Paint;)V
 
     :cond_1a
     sub-float v3, v5, v7
 
+    sub-float v13, v14, v7
+
     add-float/2addr v5, v7
 
-    invoke-virtual {v15, v3, v3, v5, v5}, Landroid/graphics/RectF;->set(FFFF)V
+    add-float v9, v14, v7
+
+    invoke-virtual {v15, v3, v13, v5, v9}, Landroid/graphics/RectF;->set(FFFF)V
 
     if-eqz v1, :cond_1b
 
@@ -6155,15 +6170,18 @@
 
     mul-float/2addr v6, v1
 
-    const/high16 v4, 0x42600000    # 56.0f
-
-    mul-float/2addr v4, v1
+    # KEY2: skull -> bottom-left corner (screen px)
+    const/high16 v4, 0x42b40000    # 90.0f = skull cx
 
     sub-float v5, v4, v6
 
-    const/high16 v7, 0x44260000    # 664.0f
+    iget v7, v2, Ln/a;->b:I
 
-    mul-float/2addr v7, v1
+    int-to-float v7, v7
+
+    const/high16 v8, 0x42b40000    # 90.0f
+
+    sub-float v7, v7, v8           # v7 = skull cy = height - 90
 
     sub-float v8, v7, v6
 

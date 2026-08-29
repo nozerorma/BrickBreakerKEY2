@@ -47,16 +47,20 @@ gesture nav bar.
 `invoke o()` call in `onCreate`, the `o()` method, and the `onWindowFocusChanged`
 override in MainActivity, then rebuild.
 
-### 6. Home / menu screens enlarged + re-centred
-`i/d`: new `q0(Canvas, i/e)` is called right before `n/a.e(...)` in the game loop,
-with a matching `canvas.restore()` right after. On menu screens (screen ordinal
-< 5, i.e. MENU/OPTIONS/LEVELS/CUSTOMIZE/LEADERBOARD) it fills with a dark colour
-then applies `translate` + `scale(1.14)` about the screen centre with a `115px`
-downward shift, so the layout (which the original anchors to a 720x720 box at the
-top) is bigger and roughly centred on the KEY2's tall display. GAME/PAUSE get a
-bare `save()` so the `restore()` stays balanced — no visual change there.
-Two tune knobs, commented in `q0`: **zoom** `1.14f` and **shift** `115.0f`.
-Higher zoom clips the corner icons (skull / OPTIONS gear) at the screen edges.
+### 6. Home / menu screen re-laid-out for the tall display
+Direct edits to the virtual-720 layout constants in **both** the renderer
+(`n/a.j`) and the matching touch hit-tests (`i/d.onTouchEvent`), so draw and
+touch stay in the same coordinate space (an earlier canvas-transform attempt
+moved the visuals but not the hit regions — tapping "Customize" fired
+"Leaderboards"). Changes, MENU screen only:
+- button block base `330f` -> `450f` (`n/a.j` v27, `i/d.onTouchEvent` v5 in the
+  `:cond_1c` branch) — the 5 buttons now sit centred on the screen.
+- title top `66f` -> `145f` (`n/a.j` v16) — logo drops so the gap to the buttons
+  is ~2x what it was.
+- OPTIONS gear and skull icons: were at virtual (664,664)/(56,664); now drawn at
+  screen px `(width-90, height-90)` / `(90, height-90)` i.e. the actual bottom
+  corners. Hit-tests recomputed to the same corners (`cy_virtual =
+  720*height/width - 60`) with a bigger radius (`4800` vs `1936`).
 
 ### 7. Title art: "Q25" -> "KEY2"
 `assets/sprites/title.png` — the yellow "Q25" badge is masked out and "KEY2" drawn
