@@ -4095,7 +4095,7 @@
 
     sub-float v1, v1, v2           # v1 = cy_virtual
 
-    const/high16 v6, 0x45960000    # 4800.0f  hit radius^2
+    const v6, 0x451c4000    # 2500.0f  hit radius^2 (50 virtual)
 
     # OPTIONS gear (bottom-right): cx_virtual = 660
     const/high16 v2, 0x44250000    # 660.0f

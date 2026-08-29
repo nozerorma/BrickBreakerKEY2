@@ -417,7 +417,7 @@
 
     iget-object v0, p0, Ln/a;->I:Landroid/graphics/Paint;
 
-    const/high16 v1, 0x42000000    # 32.0f
+    const/high16 v1, 0x41b00000    # 22.0f  (KEY2: HUD labels fit the narrow side panel)
 
     mul-float/2addr v1, p1
 
@@ -5615,13 +5615,16 @@
 
     const/high16 v26, 0x42200000    # 40.0f
 
-    const/high16 v27, 0x43e10000    # 450.0f  (KEY2: centre the 5-button block)
+    const/high16 v27, 0x43a50000    # 330.0f
 
     const/high16 v28, 0x42900000    # 72.0f
 
     iget-object v14, v11, Li/e;->g:Ljava/util/List;
 
     if-ne v12, v4, :cond_27
+
+    # KEY2: MENU only -> centre the 5-button block (base 330 -> 450)
+    const/high16 v27, 0x43e10000    # 450.0f
 
     iget v4, v0, Ln/a;->c:F
 

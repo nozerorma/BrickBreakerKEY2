@@ -67,6 +67,20 @@ moved the visuals but not the hit regions — tapping "Customize" fired
 in its place using the bundled `RETROTECH.ttf`, same yellow + black outline.
 Leaderboards are untouched (same package, same upload path, same device id).
 
+### 7. In-game HUD labels + pause-menu fix
+- The `n/a.j` button-base change (#6) was leaking into the OPTIONS/PAUSE list
+  (shared register `v27`), shifting the pause menu down out of alignment with its
+  touch zones and over the help legend. Fixed: `v27` stays `330`, the `450`
+  override is now applied only on the MENU branch (after the `if-ne v12, v4`).
+- HUD side-panel labels (SCORE / AMMO / LIVES / HISCORE) overflowed their boxes
+  on the KEY2's narrow panel — `h()` label text size `32f` -> `22f`.
+
+## Known rough edges
+- MENU touch: the LEADERBOARDS row has a small active band near its top rather
+  than its whole height (the game's button rect is drawn asymmetrically around
+  the row centre and the hit band doesn't fully cover it after the re-layout).
+  Keyboard nav (W/S + Space) is unaffected.
+
 ## Not done yet / possible follow-ups
 - Menu still sits slightly above centre (pushing it lower reintroduces a letterbox
   strip above the grid background). Tune `q0`'s shift, or enlarge the menu bg
