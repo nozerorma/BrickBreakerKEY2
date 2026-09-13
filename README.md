@@ -5,6 +5,18 @@ the Zinwa Q25) to the **BlackBerry KEY2** (`athena`) running LineageOS 22.2.
 
 Ported with the original author's permission. Repo is private for now.
 
+## Downloads
+
+| Build | For | Release |
+|---|---|---|
+| **KEY2** | BlackBerry KEY2 (athena) | [v1.2-key2](../../releases/tag/v1.2-key2) |
+| **Classic** | Zinwa Q25, unmodified | [v1.2-classic](../../releases/tag/v1.2-classic) |
+
+Both install as `com.autumn.brickbreaker` — only one can be on a device at a time.
+Debug-signed; sideload with `adb install -r <apk>` or a file manager (unknown
+sources). Installing over a differently-signed copy needs an uninstall first,
+which clears saved progress.
+
 The Q25 and the KEY2 both have a physical QWERTY, but the KEY2's keyboard is also a
 capacitive touchpad and it exposes **no D-pad / arrow keycodes**. This port remaps
 the controls onto what the KEY2 actually delivers, and nothing in the game logic,
